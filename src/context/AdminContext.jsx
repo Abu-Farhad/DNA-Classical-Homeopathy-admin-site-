@@ -7,6 +7,7 @@ export const AdminContext=createContext()
 const AdminContextProvider=(props)=>{
     const [atoken,setAtoken]=useState(localStorage.getItem('atoken')?localStorage.getItem('atoken'):'')
     const [doctors,setDoctors]=useState([])
+    const [appointments,setAppointments]=useState([])
     const backendUrl=import.meta.env.VITE_BACKENDURL;
 
     const getAllDoctors=async()=>{
@@ -36,8 +37,20 @@ const AdminContextProvider=(props)=>{
         getAllDoctors()
     }
 
+    const getAllAppointments=async()=>{
+        try {
+            const {data}=await axios.get(backendUrl+'/api/admin/appointments',{headers:{atoken}})
+            if(data.success){
+                setAppointments(data.appointments)
+            }
+            console.log(appointments)
+        } catch (error) {
+            toast.error(error.message)
+        }
+    }
+
     const value={
-        atoken,setAtoken,backendUrl,doctors,getAllDoctors,changeAvailability
+        atoken,setAtoken,backendUrl,doctors,getAllDoctors,changeAvailability,getAllAppointments,appointments
     }
     return <AdminContext.Provider value={value}>
         {props.children}

@@ -18,7 +18,7 @@ export default function Navbar() {
         <img className='w-36 sm:w-40 cursor-pointer' src={assets.admin_logo} alt="" />
         <p className='border px-2.5 py-0.5 rounded-full border-gray-500 text-gray-600'>{atoken?'Admin':'Doctor'}</p>
       </div>
-      <div onClick={logout} className='bg-purple-500 text-white text-sm px-10 py-2 rounded rounded-full cursor-pointer'>Logout</div>
+      <div onClick={logout} className='bg-purple-500 text-white text-sm px-10 py-2 rounded-full cursor-pointer'>Logout</div>
     </div>
   )
 }
