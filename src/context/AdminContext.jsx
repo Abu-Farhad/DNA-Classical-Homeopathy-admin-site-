@@ -49,8 +49,24 @@ const AdminContextProvider=(props)=>{
         }
     }
 
+    const cancelAppointment=async(appointmentId)=>{
+        try {
+            const {data}=await axios.post(backendUrl+'/api/admin/cancel-appointment',{appointmentId},{headers:{atoken}});
+            if(data.success){
+                toast.success(data.message)
+                getAllAppointments()
+            }
+            else{
+                toast.error(data.message)
+            }
+        } catch (error) {
+            toast.error(error.message);
+            console.log(error)
+        }
+    }
+
     const value={
-        atoken,setAtoken,backendUrl,doctors,getAllDoctors,changeAvailability,getAllAppointments,appointments
+        atoken,setAtoken,backendUrl,doctors,getAllDoctors,changeAvailability,getAllAppointments,appointments,cancelAppointment
     }
     return <AdminContext.Provider value={value}>
         {props.children}

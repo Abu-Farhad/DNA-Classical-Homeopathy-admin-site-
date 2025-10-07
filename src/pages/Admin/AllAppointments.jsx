@@ -1,10 +1,11 @@
 import React, { useContext, useEffect } from 'react'
 import { AdminContext } from '../../context/AdminContext'
 import { AppContext } from '../../context/AppContext'
+import { assets } from '../../assets/assets_admin/assets'
 
 export default function AllAppointments() {
 
-  const {atoken,appointments,getAllAppointments}=useContext(AdminContext)
+  const {atoken,appointments,getAllAppointments,cancelAppointment}=useContext(AdminContext)
   const {calculateAge,slotDateFormat,currency}=useContext(AppContext)
 
   useEffect(()=>{
@@ -44,6 +45,10 @@ export default function AllAppointments() {
                 <p>{item.docData.name}</p>
               </div>
               <p>{currency} {item.amount}</p>
+              {item.cancelled? <p className='text-red-400 text-xs font-medium'>
+                Cancelled
+              </p>:<img onClick={()=>cancelAppointment(item._id)} src={assets.cancel_icon} alt="" />}
+              
             </div>
           ))}
         
