@@ -4,11 +4,14 @@ import { useState } from "react";
 import { AdminContext } from "../context/AdminContext.jsx";
 import axios from 'axios'
 import { ToastContainer, toast } from 'react-toastify';
+import Loading from "../components/Loading.jsx";
 export default function Login() {
   const [state, setState] = useState("Admin");
   const [email,setEmail]=useState('')
   const [password,setPassword]=useState('')
   const {setAtoken,backendUrl}=useContext(AdminContext);
+
+  const [loading,setLoading]=useState(false)
   
   
   const onSubmitHandler= async (e) => {
@@ -17,6 +20,7 @@ export default function Login() {
     try {
       if(state=='Admin'){
         // console.log(backendUrl)
+        setLoading(true)
         const {data}=await axios.post(backendUrl+'/api/admin/login',{email,password})
         if(data.success){
           localStorage.setItem('atoken',data.token)
@@ -32,6 +36,9 @@ export default function Login() {
       }
     } catch (error) {
       
+    }
+    finally{
+      setLoading(false)
     }
   }
 
@@ -50,7 +57,8 @@ export default function Login() {
           <p>Password</p>
           <input onChange={(e)=>setPassword(e.target.value)} value={password} className="border border-gray-400 w-full rounded p-2" type="password" required />
         </div>
-        <button className="bg-purple-700 text-white w-full rounded-md py-2 mt-2 font-semibold text-xl">Login</button>
+        {loading?<Loading/>:<button className="bg-purple-700 text-white w-full rounded-md py-2 mt-2 font-semibold text-xl">Login</button>}
+        
         {
             state==='Admin'?
             <p>Doctor Login?<span onClick={()=>setState('Doctor')} className="ml-2 text-blue-500 underline cursor-pointer">Click Here</span></p>:
